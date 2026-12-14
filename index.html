@@ -360,9 +360,9 @@ function drawFx(){
 // ===== princess Nila =====
 function prSay(txt,t=2.2){if(S.pr)S.pr.say={txt,t};}
 function prHit(){const pr=S.pr;if(!pr||pr.caged||pr.snatch||pr.inv>0||pr.shield>0||S.phase!=='play')return;
-  pr.hp--;pr.inv=1;S.shake=Math.max(S.shake,.2);fxAt(pr.face,'hit','#f7a8ff');sfx('prhurt');prSay(pr.hp<=1?'תגן עליי!':'איי!',1.4);if(pr.hp===1)radio('אני בסדר! לא, אני לא. תשמור עליי!','n');
+  pr.hp--;pr.inv=1;shout('prhurt',pr.hp<=1,.7);S.shake=Math.max(S.shake,.2);fxAt(pr.face,'hit','#f7a8ff');sfx('prhurt');prSay(pr.hp<=1?'תגן עליי!':'איי!',1.4);if(pr.hp===1)radio('אני בסדר! לא, אני לא. תשמור עליי!','n');
   if(pr.hp<=0){S.phase='dead';S.deadWhy='pr';sfx('sad');setTimeout(()=>card('dead'),900);}}
-function freePrincess(){const pr=S.pr;pr.caged=false;S.cageDone=true;pr.inv=1;pr.moveT=.6;fxAt(pr.face,'magic');sfx('free');prSay('באת פעמיים!',3.2);radio('נילה מצטרפת. אם היא נופלת, מתחילים מחדש. בלי לחץ.');S.score+=500;popup(pr.face,'נילה חופשייה! +500','#f7a8ff',20);firework();firework();firework();}
+function freePrincess(){shout('free',true);const pr=S.pr;pr.caged=false;S.cageDone=true;pr.inv=1;pr.moveT=.6;fxAt(pr.face,'magic');sfx('free');prSay('באת פעמיים!',3.2);radio('נילה מצטרפת. אם היא נופלת, מתחילים מחדש. בלי לחץ.');S.score+=500;popup(pr.face,'נילה חופשייה! +500','#f7a8ff',20);firework();firework();firework();}
 function prPower(){const pr=S.pr;if(!pr||pr.caged||pr.meter<PRM||S.phase!=='play')return false;
   pr.meter=0;pr.shield=2;S.pl.shield=2;S.hp=Math.min(S.maxHp,S.hp+1);pr.hp=Math.min(pr.max,pr.hp+1);
   for(const e of S.enemies){e.stun=1.2;e.charge=0;e.lunge=null;e.q=[];}
@@ -389,7 +389,29 @@ const RQ=[];let radioT=0;
 function radio(txt,who='k'){if(RQ.length<3&&!RQ.some(r=>r.txt===txt))RQ.push({txt,who});}
 function radioTick(dt){const el=document.getElementById('radio');if(radioT>0){radioT-=dt;if(radioT<=0)el.classList.remove('on');return;}
   if(!RQ.length)return;const r=RQ.shift(),sp=SPK[r.who];say(r.who==='nr'?'n':r.who,r.txt);el.innerHTML=`<i style="background:${sp[1]}"></i><b style="color:${sp[1]}">${sp[0]}</b> ${r.txt}`;el.classList.add('on');radioT=3.4;}
-function partGet(){S.part=null;S.partGot=true;S.partsGot++;S.pl.dance=1.6;if(S.pr)S.pr.dance=1.6;const b=1500;S.score+=b;
+const SHOUT={
+ kill:['יש!','קיבלת!','אחד פחות!','ככה!','בום!','לך הביתה!','סע בשלום!'],
+ combo:['קומבו!','אני בוער!','מי הבא?!','עוד! עוד!','אף אחד לא עוצר אותי!'],
+ big:['תפסתי אותך, מוזהב!','זה בשבילך, נילה!','לא כזה גדול עכשיו, הא?'],
+ hurt:['איי!','אאוץ׳!','זה כאב!','אוי לא!','אוף!'],
+ low:['קובי, אני בבעיה!','לב אחד... רק לא עכשיו!','אני לא מת על כוכב בגודל של חדר!'],
+ dodge:['פיו! קרוב!','כמעט!','ראיתם את זה?!','לא היום!','החטאת!'],
+ elite:['וואו, הוא נוצץ!','מה זה הדבר הזהוב הזה?','את זה אני רוצה!'],
+ weapon:['איזה צעצוע!','עכשיו נדבר!','סוף סוף!','אוי, אני אוהב את זה!'],
+ part:['עוד חלק! הביתה, אני בא!','יש! עוד קצת!','החללית חוזרת לחיים!'],
+ worm:['וואו! איפה אני?','הצד השני! מגניב!','הבטן שלי עוד שם!'],
+ surprise:['מה זה?!','מהשמיים?! ברצינות?','רגע, מה?!'],
+ boss:['אמא...','זה... גדול.','בסדר. בסדר. נושמים.'],
+ wave:['נקי!','עוד גל מאחורינו!','מי עוד רוצה?'],
+ prhurt:['נילה! תחזיקי מעמד!','לא את!','תתרחקי ממנה!'],
+ chest:['אוצר!','מה יש פה?','בואי לאבא!'],
+ portal:['פורטל! יאללה!','לאן הפעם?','קדימה!'],
+ bounce:['וויייי!','אני עף!','יו-הו!'],
+ cage:['נילה!','לא, לא, לא!'],
+ free:['תפסתי אותך!','הפעם אני לא מפספס.']};
+function shout(kind,force=false,chance=1){if(!S||!S.pl||S.phase!=='play'&&!force)return;if(!force&&(S.heroT>0||Math.random()>chance))return;
+  const txt=pick(SHOUT[kind]);S.heroT=3.2;S.heroSay={txt,t:1.7};say('h',txt);}
+function partGet(){shout('part',true);S.part=null;S.partGot=true;S.partsGot++;S.pl.dance=1.6;if(S.pr)S.pr.dance=1.6;const b=1500;S.score+=b;
   S.pops.push({big:1,x:CX,y:bigY(),txt:`${PARTS[LEVELS[S.level].part].n}! +${b}`,col:'#ffd66b',size:26,t:1.8,max:1.8});sfx('fanfare');for(let i=0;i<4;i++)firework();}
 function startWarp(){S.phase='warp';S.warpT=0;sfx('warp');S.danger=[];S.proj=[];S.nades=[];S.aims=[];S.zaps=[];
   try{const best=+localStorage.getItem('kk_best')||0;if(S.score>best)localStorage.setItem('kk_best',S.score);}catch(e){}}
@@ -486,21 +508,22 @@ function addWorm(life=14){const pf=S.pl.face;
   const a=pick(c);S.worms.push({a,b:F[a].anti,life,max:life});sfx('portal');return true;}
 function wormJump(f){const w=S.worms.find(w=>w.a===f||w.b===f),to=w.a===f?w.b:w.a,P=S.pl,pr=S.pr;
   const bring=pr&&!pr.caged&&!pr.snatch&&DIST[pr.face][f]<=1;
-  fxAt(f,'magic');sfx('warp');P.from=to;P.face=to;P.at=1;P.inv=Math.max(P.inv,.5);P.moveCd=.3;centerOn(to);S.recent=[to];
+  shout('worm',true);fxAt(f,'magic');sfx('warp');P.from=to;P.face=to;P.at=1;P.inv=Math.max(P.inv,.5);P.moveCd=.3;centerOn(to);S.recent=[to];
   popup(to,'הצד השני!','#c9a8ff',20);
   if(bring){const c=F[to].nb.filter(n=>!occupied(n));if(c.length){pr.face=pr.from=c[0];pr.at=1;}}
   if(!S.seen.worm){S.seen.worm=1;radio('עברת לצד השני של הכוכב. בגיאומטריה זה נקרא "נקודה נגדית". אצלי זה נקרא "וואו".');}}
 function bounce(f){const P=S.pl,c=ALL.filter(t=>DIST[f][t]===2&&!isRock(t)&&!(S.pr&&t===S.pr.face)&&!S.pend.some(p=>p.face===t));if(!c.length)return;
   const t=pick(c.sort((a,b)=>F[a].nb.filter(enemyAt).length-F[b].nb.filter(enemyAt).length).slice(0,3));
-  sfx('boing');P.airMax=.62;P.air=.62;P.jfrom=f;P.jto=t;P.stomp=enemyAt(t);if(!enemyAt(t))centerOn(t);
+  shout('bounce',false,.6);sfx('boing');P.airMax=.62;P.air=.62;P.jfrom=f;P.jto=t;P.stomp=enemyAt(t);if(!enemyAt(t))centerOn(t);
   if(!S.seen.pad){S.seen.pad=1;radio('קפיץ. דורכים ועפים שתי פאות. לא בחרתי לאן. גם הוא לא.');}}
 function dropWeapon(face){const FD=FIND[S.level];if(!FD||S.findDone||S.wItem)return;S.wItem={face,w:FD.w};sfx('part');popup(face,'משהו נוצץ!','#ffd66b',20);for(let i=0;i<2;i++)firework();}
-function findWeapon(){const w=S.wItem.w,T=UNLOCK_TXT[w];S.wItem=null;S.findDone=true;grant(w);S.wi=S.weaps.indexOf(w);S.pl.wswap=.3;hudKey='';
+function findWeapon(){shout('weapon',true);const w=S.wItem.w,T=UNLOCK_TXT[w];S.wItem=null;S.findDone=true;grant(w);S.wi=S.weaps.indexOf(w);S.pl.wswap=.3;hudKey='';
   sfx('fanfare');S.pops.push({big:1,x:CX,y:bigY(),txt:'נשק חדש: '+T[0],col:'#ffd66b',size:26,t:2,max:2});firework();firework();
   S.banner={txt:T[0]+'!',t:2.4};radio(T[3]);radio(T[2]);}
 function hitChest(c){const P=S.pl;P.atkCd=.25;P.swing=.15;P.kind='hit';P.hitFace=c.face;c.hp--;c.shake=.2;sfx('cage');fxAt(c.face,'hit','#ffd66b');
   if(c.hp>0)return;S.chests=S.chests.filter(x=>x!==c);fxAt(c.face,'magic');sfx('part');
   if(c.gold){dropWeapon(c.face);return;}
+  shout('chest',false,.8);
   const lim=S.weaps.filter(w=>WEAP[w].max&&S.ammo[w]<WEAP[w].max),opts=['gems','heart'];if(lim.length)opts.push('ammo','ammo');if(has('nova'))opts.push('lap');
   const k=pick(opts);
   if(k==='gems'){S.score+=400;popup(c.face,'אוצר! +400','#ffd66b',20);}
@@ -508,7 +531,7 @@ function hitChest(c){const P=S.pl;P.atkCd=.25;P.swing=.15;P.kind='hit';P.hitFace
   else if(k==='ammo'){const w=pick(lim);S.ammo[w]=Math.min(WEAP[w].max,S.ammo[w]+WEAP[w].pick*2);popup(c.face,`+${WEAP[w].pick*2} ${WEAP[w].n}`,'#7dffd0',20);}
   else{S.lap=LAPMAX;popup(c.face,'הקפה מלאה!','#ffd66b',20);}
   hudKey='';if(Math.random()<.5)radio(pick(['תיבה. בפנים היה משהו. עכשיו הוא אצלך. ככה עובדת כלכלה.','פתחת תיבה. 100% מהתיבות שפתחת היום הכילו משהו. נתון מעודד.','אוצר! אני אוהב אוצרות. אין לי ידיים, אבל אני אוהב.']));}
-function surprise(){const pf=S.pl.face,opts=['worm','chest','shower','pad'];if(S.level>=6)opts.push('storm','storm');const k=pick(opts);
+function surprise(){setTimeout(()=>shout('surprise',false,.8),400);const pf=S.pl.face,opts=['worm','chest','shower','pad'];if(S.level>=6)opts.push('storm','storm');const k=pick(opts);
   const freeNear=ALL.filter(f=>!occupied(f)&&!S.ter[f]&&DIST[pf][f]<=2&&!S.danger.some(d=>d.face===f));
   if(k==='worm'){if(addWorm(14)){S.banner={txt:'חור תולעת!',t:2.4};radio('נפתח חור תולעת. נכנסים מפה ויוצאים בצד השני. כמו מנהרה, רק בלי היגיון.');}}
   else if(k==='chest'){if(freeNear.length){addDanger(pick(freeNear),1.3,null,{kind:'chest',friendly:true});S.banner={txt:'משהו נופל מהשמיים!',t:2};radio('תיבה בנפילה חופשית. נוחתת עליך: כואב. נוחתת לידך: מתנה.');}}
@@ -518,15 +541,31 @@ function surprise(){const pf=S.pl.face,opts=['worm','chest','shower','pad'];if(S
 }
 
 // ===== voices =====
+
+// ===== pronunciation: the screen shows plain Hebrew; the voice gets niqqud for words it tends to misread =====
+const PRON={'קובי':'קוֹבִּי','נילה':'נִילָה','נסיכה':'נְסִיכָה','בולען':'בּוֹלְעָן','גרעפס':'גְּרֶעפְּס','הקפה':'הַקָּפָה','הקפות':'הַקָּפוֹת','המראה':'הַמְרָאָה','ההמראה':'הַהַמְרָאָה',
+ 'חרב':'חֶרֶב','לחרב':'לַחֶרֶב','מכה':'מַכָּה','מכות':'מַכּוֹת','מטה':'מַטֵּה','ברקים':'בְּרָקִים','ברק':'בָּרָק','פטיש':'פַּטִּישׁ','פצצות':'פְּצָצוֹת','פצצה':'פְּצָצָה','בלסטר':'בְּלַסְטֶר',
+ 'תחמושת':'תַּחְמוֹשֶׁת','נשק':'נֶשֶׁק','תיבה':'תֵּיבָה','מהתיבות':'מֵהַתֵּיבוֹת','קפיץ':'קְפִיץ','קפיצה':'קְפִיצָה','גלגול':'גִּלְגּוּל','סיבוב':'סִיבּוּב','פאה':'פֵּאָה','פאות':'פֵּאוֹת',
+ 'זוללן':'זוֹלְלָן','זוללנים':'זוֹלְלָנִים','רובאי':'רוֹבַאי','רובאים':'רוֹבָאִים','מסתער':'מִסְתָּעֵר','מסתערים':'מִסְתַּעֲרִים','מסתערות':'מִסְתַּעֲרוֹת','קשת':'קַשָּׁת','קשתים':'קַשָּׁתִים',
+ 'משגר':'מַשְׁגֵּר','משגרים':'מַשְׁגְּרִים','רמן':'רַמָּן','רמנים':'רַמָּנִים','שמאן':'שַׁמָּאן','שמאנים':'שַׁמָּאנִים','זרוע':'זְרוֹעַ','זרועות':'זְרוֹעוֹת','רימון':'רִימּוֹן','רימונים':'רִימּוֹנִים','רסס':'רֶסֶס',
+ 'ריר':'רִיר','כלוב':'כְּלוּב','טיל':'טִיל','טילים':'טִילִים','פורטל':'פּוֹרְטָל','מטר':'מְטַר','מטחי':'מַטְחֵי','מצית':'מַצִּית','תולעת':'תּוֹלַעַת','סופת':'סוּפַת',
+ 'סופר':'סוֹפֵר','סופרים':'סוֹפְרִים','ספרת':'סָפַרְתָּ','ספרתי':'סָפַרְתִּי','מחשב':'מְחַשֵּׁב','מזמן':'מְזַמֵּן','מזמנת':'מְזַמֶּנֶת','מכסה':'מְכַסֶּה','מכוון':'מְכַוֵּן','מכוונים':'מְכַוְּנִים',
+ 'משתקת':'מְשַׁתֶּקֶת','מצביע':'מַצְבִּיעַ','מניח':'מַנִּיחַ','מעגל':'מְעַגֵּל','עיגלתי':'עִיגַּלְתִּי','מגהק':'מְגַהֵק','חיסלת':'חִיסַּלְתָּ','תחסל':'תְּחַסֵּל','נבלעה':'נִבְלְעָה','שתקת':'שָׁתַקְתָּ','שתקתי':'שָׁתַקְתִּי',
+ 'מתת':'מַתָּ','שחזרתי':'שִׁחְזַרְתִּי','נכבה':'נְכַבֶּה','פוצץ':'פּוֹצֵץ','תדר':'תֶּדֶר','גרף':'גְּרָף','תביעה':'תְּבִיעָה','סיכויי':'סִיכּוּיֵי','פה':'פֹּה','הפה':'הַפֶּה','מפה':'מִפֹּה',
+ 'קפוץ':'קְפוֹץ','רוץ':'רוּץ','שמור':'שְׁמוֹר','גע':'גַּע','חללית':'חֲלָלִית','מטאור':'מֶטֵאוֹר','מטאורים':'מֶטֵאוֹרִים','אאוץ':'אָאוּץ׳','פיו':'פְיוּ','יאללה':'יַאללָה'};
+const PFX={'ו':'וְ','ה':'הַ','ב':'בְּ','ל':'לְ','מ':'מִ','ש':'שֶׁ','כ':'כְּ'};
+function vocal(t){t=t.replace(/pH/g,'פִּי אֵיץ׳').replace(/50\/50/g,'חמישים חמישים').replace(/(\d+(?:\.\d+)?)%/g,'$1 אחוז').replace(/[—–]/g,', ');
+  return t.replace(/[א-ת׳]+/g,w=>{if(PRON[w])return PRON[w];
+    for(let k=1;k<=2&&k<w.length-1;k++){const pre=w.slice(0,k),rest=w.slice(k);if([...pre].every(c=>PFX[c])&&PRON[rest]){const v=PRON[rest],shva=v[1]==='\u05B0'||'בומפ'.includes(rest[0]);return [...pre].map((c,i)=>c==='ו'&&i===pre.length-1&&shva?'וּ':PFX[c]).join('')+v;}}return w;});}
 const VO={mode:'tts',voice:null};
 try{VO.mode=localStorage.getItem('kk_voice')||'tts';}catch(e){}
-const VOICE={vr:{p:1.75,r:1.12,b:[560,'triangle',1.35]},p:{p:1.75,r:1.12,b:[560,'triangle',1.35]},k:{p:.5,r:1.08,b:[190,'square',.75]},n:{p:1.75,r:1.12,b:[560,'triangle',1.35]},nr:{p:1.75,r:1.12,b:[560,'triangle',1.35]},h:{p:.95,r:1.02,b:[300,'triangle',.95]},b:{p:.1,r:.7,b:[70,'sawtooth',.4]}};
+const VOICE={vr:{p:1.4,r:1.04,b:[560,'triangle',1.35]},p:{p:1.4,r:1.04,b:[560,'triangle',1.35]},k:{p:.75,r:1,b:[190,'square',.75]},n:{p:1.4,r:1.04,b:[560,'triangle',1.35]},nr:{p:1.4,r:1.04,b:[560,'triangle',1.35]},h:{p:.95,r:1.05,b:[300,'triangle',.95]},b:{p:.45,r:.82,b:[70,'sawtooth',.4]}};
 function voInit(){if(!('speechSynthesis' in window))return;const f=()=>{const vs=speechSynthesis.getVoices();VO.voice=vs.find(v=>/^(he|iw)/i.test(v.lang))||null;};f();try{speechSynthesis.onvoiceschanged=f;}catch(e){}}
 voInit();
 const voMode=()=>VO.mode==='tts'&&!VO.voice?'babble':VO.mode;
 let babT=0;
 function say(who,txt){const m=voMode();if(m==='off'||!VOICE[who])return;const clean=String(txt).replace(/[*„“"]/g,'').trim();if(!clean||clean.replace(/[.\s…]/g,'')==='')return;
-  if(m==='tts'){try{const u=new SpeechSynthesisUtterance(clean);u.voice=VO.voice;u.lang=VO.voice.lang;u.pitch=VOICE[who].p;u.rate=VOICE[who].r;speechSynthesis.speak(u);}catch(e){}return;}
+  if(m==='tts'){try{const u=new SpeechSynthesisUtterance(vocal(clean));u.voice=VO.voice;u.lang=VO.voice.lang;u.pitch=VOICE[who].p;u.rate=VOICE[who].r;speechSynthesis.speak(u);}catch(e){}return;}
   if(!AU.ctx||!AU.on||!AU.vo)return;const[b,type,sl]=VOICE[who].b,c=AU.ctx,n=Math.min(26,Math.ceil(clean.length/3));let t=Math.max(c.currentTime+.02,babT);
   for(let i=0;i<n;i++){if(clean[i*3]===' '){t+=.05;continue;}tone(b*rnd(.82,1.28),.075,type,.09,sl,t,AU.vo);t+=.085;}babT=t+.28;}
 function hush(){try{speechSynthesis.cancel();}catch(e){}babT=0;if(AU.ctx&&AU.vo){try{AU.vo.disconnect();}catch(e){}AU.vo=AU.ctx.createGain();AU.vo.gain.value=.55;AU.vo.connect(AU.comp);}}
@@ -540,7 +579,7 @@ function startLevel(){
   const L=LEVELS[S.level];S.maxHp=L.maxHp||5;S.levelScore=S.score;S.levelKills={...S.kills};S.levelParts=S.partsGot;S.lk={};
   for(let l=0;l<=S.level;l++)for(const u of UNLOCK[l]||[])grant(u);
   for(let l=0;l<S.level;l++)if(FIND[l])grant(FIND[l].w);S.levelAmmo={...S.ammo};
-  Object.assign(S,{wItem:null,findDone:!FIND[S.level],eliteType:FIND[S.level]&&FIND[S.level].how==='elite'?FIND[S.level].type:null,worms:[],chests:[],crates:[],surT:rnd(14,20),hurtT:0,stop:0,sp:[],sm:[],gib:[],fw:[],pops:[],flash:[],beams:[],combo:{n:0,t:0},waveHurt:false,allClear:false,part:null,partGot:false,portal:null,cageDone:false,warpT:0,lowNag:false,deadWhy:'',cageNag:-9,
+  Object.assign(S,{heroT:2,heroSay:null,wItem:null,findDone:!FIND[S.level],eliteType:FIND[S.level]&&FIND[S.level].how==='elite'?FIND[S.level].type:null,worms:[],chests:[],crates:[],surT:rnd(14,20),hurtT:0,stop:0,sp:[],sm:[],gib:[],fw:[],pops:[],flash:[],beams:[],combo:{n:0,t:0},waveHurt:false,allClear:false,part:null,partGot:false,portal:null,cageDone:false,warpT:0,lowNag:false,deadWhy:'',cageNag:-9,
     q:[1,0,0,0],cam:null,t:0,lap:0,recent:[],enemies:[],danger:[],pend:[],picks:[],parts:[],fx:[],proj:[],nades:[],aims:[],zaps:[],
     wave:0,groups:[],groupT:0,waveDone:0,heartT:L.heartEvery||15,meteorT:L.meteor*.8,shake:0,banner:null,phase:'play',ter:Array(12).fill(null),fire:Array(12).fill(0),spikeHit:{},
     pl:{face:0,from:0,at:1,facing:F[0].nb[0],moveCd:0,atkCd:0,inv:1,charging:false,charge:0,roll:false,rollCd:0,jump:false,jumpCd:0,air:0,airMax:.42,jfrom:0,jto:0,swing:0,kind:'',hitFace:-1,rollFx:0,burnT:0,shield:0,dance:0,wswap:0},
@@ -611,6 +650,7 @@ function hurt(e,dmg,knock=true){
   if(e.hp<=0){e.dead=true;S.danger=S.danger.filter(d=>d.src!==e);S.aims=S.aims.filter(a=>a.owner!==e);burst(fc(e.face),DEF[e.type].col,e.type==='B'?50:18,.9);S.shake=Math.max(S.shake,e.type==='B'?.7:.15);
     fxAt(e.face,'kill',DEF[e.type].col);sfx('kill');if(e.elite)dropWeapon(e.face);dropLoot(e.face);S.stop=e.type==='B'?.25:.05;S.kills[e.type]=(S.kills[e.type]||0)+1;S.lk[e.type]=(S.lk[e.type]||0)+1;
     if(!S.seen[e.type]){S.seen[e.type]=1;radio(KOBI_FIRST[e.type]);}
+    if(e.elite||e.type==='H'||e.type==='B')shout('big',true);else if(S.combo.n>=2)shout('combo',false,.7);else shout('kill',false,.3);
     const c=S.combo;c.n=c.t>0?c.n+1:1;c.t=2.6;const pts=DEF[e.type].pts*Math.min(8,c.n);S.score+=pts;
     popup(e.face,c.n>1?`+${pts} ×${c.n}`:`+${pts}`,c.n>2?'#ff9af0':'#ffd66b',c.n>2?22:18);if(c.n>1)sfx('combo',c.n);
     if(c.n>=3){S.pl.dance=Math.max(S.pl.dance,.9);if(S.pr)S.pr.dance=.9;if(c.n===5)radio('חמישה ברצף. רשמתי. גם את זה לתביעה.');if(c.n===3||c.n%5===0)S.pops.push({big:1,x:CX,y:bigY(),txt:c.n>=5?'מטורף! ×'+c.n:'קומבו!',col:'#7dffd0',size:28,t:1.2,max:1.2});}
@@ -622,7 +662,7 @@ function strike(e){sfx('swing');const P=S.pl;P.atkCd=.24;P.swing=.15;P.kind='hit
 function spin(){sfx('swing');sfx('roll');const P=S.pl;const q=S.plPos;if(q)sparks(q.x,q.y,30,['#fff','#ffe9a0'],320);P.atkCd=.4;P.swing=.26;P.kind='spin';for(const f of F[P.face].nb){const e=enemyAt(f);if(e)hurt(e,2);parry(f);}}
 function nova(){sfx('nova');if(S.plPos)sparks(S.plPos.x,S.plPos.y,60,['#ffd66b','#fff','#ffb347'],460);S.lap=0;S.fx.push({t:0,max:.7});S.shake=.4;S.danger=S.danger.filter(d=>d.kind==='meteor');S.proj=[];S.nades=[];S.aims=[];S.zaps=[];for(const e of S.enemies.slice())hurt(e,2,false);}
 function playerHit(n=1){const P=S.pl;if(P.inv>0||P.air>0||P.shield>0||S.phase!=='play')return;
-  sfx('hurt');S.hurtT=.6;S.waveHurt=true;S.combo.t=0;S.hp-=n;P.inv=.9;S.shake=.35;P.charging=false;burst(fc(P.face),'#ff6b7d',12,.6);
+  sfx('hurt');S.hurtT=.6;S.waveHurt=true;if(S.hp-n===1)shout('low',true);else shout('hurt',false,.6);S.combo.t=0;S.hp-=n;P.inv=.9;S.shake=.35;P.charging=false;burst(fc(P.face),'#ff6b7d',12,.6);
   if(S.hp<=0){S.phase='dead';S.deadWhy='me';sfx('sad');setTimeout(()=>card('dead'),900);}}
 function act(face){
   const P=S.pl;if(S.phase!=='play'||P.charging||P.air>0)return;
@@ -634,7 +674,7 @@ function act(face){
     if(pr.caged){if(P.atkCd<=0){P.atkCd=.28;P.swing=.15;P.kind='hit';P.hitFace=face;
       if(pr.locked){sfx('cage');popup(face,'נעול! קודם השומרים','#9fe8ff',16);return;}
       pr.cageHp--;sfx('cage');fxAt(face,'zap');
-      if(pr.cageHp<=0){if(LEVELS[S.level].cage==='snatch'){pr.caged=false;pr.snatch=2.6;sfx('snatch');prSay('באת! באת באמת!',1.2);S.shake=.5;}else freePrincess();}}return;}
+      if(pr.cageHp<=0){if(LEVELS[S.level].cage==='snatch'){setTimeout(()=>shout('cage',true),1500);pr.caged=false;pr.snatch=2.6;sfx('snatch');prSay('באת! באת באמת!',1.2);S.shake=.5;}else freePrincess();}}return;}
     if(P.jump)return;
     if(prPower()){P.roll=false;return;}
     if(P.moveCd<=0){const old=P.face;P.roll=false;movePlayer(face);pr.from=pr.face;pr.face=old;pr.at=0;pr.moveT=.6;}
@@ -760,7 +800,7 @@ function update(dt){
   if(S.banner){S.banner.t-=dt;if(S.banner.t<=0)S.banner=null;}
   for(const p of S.parts){[p.p,p.t]=along(p.p,p.t,p.v*dt);p.life-=dt;}
   S.parts=S.parts.filter(p=>p.life>0);S.fx.forEach(f=>f.t+=dt);S.fx=S.fx.filter(f=>f.t<f.max);
-  updFx(dt);prUpdate(dt);if(S.phase==='play'&&S.hp===1&&!S.lowNag){S.lowNag=true;radio('לב אחד. אחד. זה המספר שבא אחרי אפס.');}
+  updFx(dt);prUpdate(dt);S.heroT=Math.max(0,S.heroT-dt);if(S.heroSay){S.heroSay.t-=dt;if(S.heroSay.t<=0)S.heroSay=null;}if(S.phase==='play'&&S.hp===1&&!S.lowNag){S.lowNag=true;radio('לב אחד. אחד. זה המספר שבא אחרי אפס.');}
   radioTick(dt);
   if(S.phase==='warp'){S.warpT+=dt;const k=S.warpT/1.5;S.q=qn(qmul(qaxis([0,0,1],dt*(2+k*14)),S.q));M=qmat(S.q);
     if(Math.random()<.9)sparks(CX+rnd(-W,W)*.5,CY+rnd(-H,H)*.5,1,['#fff',L.glow],40);
@@ -778,7 +818,8 @@ function update(dt){
   // spawning
   if(S.groups.length){S.groupT-=dt;if(S.groupT<=0||(S.enemies.length+S.pend.length<=1&&S.groupT<7)){if(spawnGroup(S.groups[0]))S.groups.shift();S.groupT=10;}}
   for(const p of S.pend){p.t-=dt;if(p.t<=0&&p.face!==pf&&!enemyAt(p.face)&&!isRock(p.face)){const ne=mkEnemy(p.type,p.face);
-    if(S.eliteType===p.type&&S.wave>=FIND[S.level].wave){S.eliteType=null;ne.elite=1;ne.hp+=2;ne.max+=2;radio('מפלצת מוזהבת. משהו נוצץ לה בבטן. תחסל ונראה מה יוצא.');S.banner={txt:'מפלצת מוזהבת!',t:2};}
+    if(S.eliteType===p.type&&S.wave>=FIND[S.level].wave){S.eliteType=null;ne.elite=1;setTimeout(()=>shout('elite',true),1800);ne.hp+=2;ne.max+=2;radio('מפלצת מוזהבת. משהו נוצץ לה בבטן. תחסל ונראה מה יוצא.');S.banner={txt:'מפלצת מוזהבת!',t:2};}
+    if(ne.type==='B'||ne.type==='H')setTimeout(()=>shout('boss',true),900);
     S.enemies.push(ne);p.done=true;}}
   S.pend=S.pend.filter(p=>!p.done);
   // surprises
@@ -830,6 +871,7 @@ function update(dt){
   // dangers resolve
   for(const d of S.danger){d.t-=dt;if(d.t<=0){d.done=true;
     if(d.src!=='P'&&pf===d.face&&grounded)playerHit(d.dmg);
+    else if(d.src!=='P'&&d.face===P.from&&pf!==d.face&&S.justMoved>0&&d.kind!=='chest')shout('dodge',false,.75);
     if(d.src!=='P'&&S.pr&&!S.pr.caged&&d.face===S.pr.face)prHit();
     if(d.kind==='chest'){fxAt(d.face,'boom');sfx('land');if(!enemyAt(d.face)&&!isRock(d.face)&&d.face!==pf&&!(S.pr&&d.face===S.pr.face))S.chests.push({face:d.face,hp:2,shake:0});}
     if(d.friendly){const e=enemyAt(d.face);if(e&&e!==d.src)hurt(e,d.src==='P'?d.dmg:(d.kind==='meteor'?2:1),false);}
@@ -856,7 +898,7 @@ function update(dt){
   if(!S.allClear&&!S.groups.length&&!S.enemies.length&&!S.pend.length){S.waveDone+=dt;
     if(S.waveDone>1.2){S.waveDone=0;S.wave++;S.danger=S.danger.filter(d=>d.kind==='meteor');S.proj=[];S.nades=[];S.aims=[];
       const bonus=S.waveHurt?300:800;S.score+=bonus;S.pops.push({big:1,x:CX,y:bigY(),txt:S.waveHurt?`גל נוקה +${bonus}`:`בלי שריטה! +${bonus}`,col:'#7dffd0',size:24,t:1.6,max:1.6});
-      S.waveHurt=false;sfx('wave');firework();firework();P.dance=1;if(S.pr)S.pr.dance=1;
+      S.waveHurt=false;sfx('wave');shout('wave',false,.6);firework();firework();P.dance=1;if(S.pr)S.pr.dance=1;
       if(S.wave>=LEVELS[S.level].waves.length)S.allClear=true;else startWave();}}
   if(S.allClear&&S.phase==='play'){const pr=S.pr,near=()=>ALL.filter(f=>!occupied(f)&&f!==pf).sort((a,b)=>DIST[pf][a]-DIST[pf][b]);
     if(!S.findDone){const FD=FIND[S.level],gold=S.chests.find(c=>c.gold);
@@ -865,7 +907,7 @@ function update(dt){
     else if(L.cage&&!S.cageDone){if(pr&&pr.locked){pr.locked=false;S.banner={txt:'הכלוב נפתח למכות!',t:2.6};sfx('part');radio('הכלוב פגיע עכשיו. שלוש מכות. אני סופר.');}
       else if(pr&&pr.caged&&S.t-S.cageNag>6){S.cageNag=S.t;S.banner={txt:'שבור את הכלוב!',t:2.2};}}
     else if(L.part!==undefined&&!S.partGot){if(!S.part){const c=near();if(c.length){S.part={face:c[0]};S.banner={txt:`נמצא ${PARTS[L.part].n} של החללית!`,t:2.6};sfx('part');radio('זוהה חלק. תיקח אותו לפני שמשהו יאכל אותו.');}}}
-    else if(!S.portal){const c=near().filter(f=>DIST[pf][f]<=2);if(c.length){S.portal={face:c[0]};sfx('portal');
+    else if(!S.portal){const c=near().filter(f=>DIST[pf][f]<=2);if(c.length){S.portal={face:c[0]};sfx('portal');setTimeout(()=>shout('portal',true),2200);
       S.banner={txt:L.maw?'פורטל... אדום?':(S.level===LEVELS.length-1?'הפורטל הביתה!':'פורטל נפתח!'),t:2.6};
       radio(L.maw?'לפורטל הזה יש שיניים. זה נורמלי? זה לא נורמלי.':pick(['פורטל. היכנס. אל תיגע בקירות. אין קירות. זו מטפורה.','פורטל. לא בדקתי לאן. אני סומך על היקום. בפעם הראשונה.',...(S.pr&&!S.pr.caged&&!S.pr.snatch?['הפורטל פתוח. נילה, בלי לשיר בפנים. יש הד.']:[])]));}}}
 }
@@ -924,9 +966,9 @@ function drawPrincess(x,y,r){const pr=S.pr,t=S.t,dz=pr.dance>0;
   const k=pr.meter/PRM;ctx.beginPath();ctx.arc(x,y-r*.3,r*1.3,-Math.PI/2,-Math.PI/2+k*TAU);ctx.lineWidth=3;ctx.strokeStyle=k>=1?`rgba(255,240,140,${.6+.4*Math.sin(t*8)})`:'rgba(247,168,255,.6)';ctx.stroke();
   if(k>=1&&Math.random()<.2)S.sp.push({x:x+rnd(-r,r),y:y-r*.3+rnd(-r,r),vx:0,vy:-30,life:.5,max:.5,col:'#fff07a',g:0,w:2});
 }
-function bubble(x,y,txt){ctx.font='700 14px Rubik,system-ui,sans-serif';ctx.direction='rtl';const w=ctx.measureText(txt).width+20,h=28,bx=Math.max(6,Math.min(W-w-6,x-w/2)),by=Math.max(60,y-h-10);
-  ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,w,h,10);else ctx.rect(bx,by,w,h);ctx.fill();
-  ctx.beginPath();ctx.moveTo(x-6,by+h);ctx.lineTo(x+6,by+h);ctx.lineTo(x,by+h+7);ctx.fill();ctx.fillStyle='#2a1a4a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,bx+w/2,by+h/2+1);ctx.direction='ltr';}
+function bubble(x,y,txt,bg='rgba(255,255,255,.95)',fg='#2a1a4a'){ctx.font='700 14px Rubik,system-ui,sans-serif';ctx.direction='rtl';const w=ctx.measureText(txt).width+20,h=28,bx=Math.max(6,Math.min(W-w-6,x-w/2)),by=Math.max(60,y-h-10);
+  ctx.fillStyle=bg;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,w,h,10);else ctx.rect(bx,by,w,h);ctx.fill();
+  ctx.beginPath();ctx.moveTo(x-6,by+h);ctx.lineTo(x+6,by+h);ctx.lineTo(x,by+h+7);ctx.fill();ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,bx+w/2,by+h/2+1);ctx.direction='ltr';}
 const ICONS={};
 function monsterIcon(type){if(ICONS[type])return ICONS[type];const c=document.createElement('canvas');c.width=c.height=96;const keep=ctx,kp=S.plPos;
   ctx=c.getContext('2d');S.plPos={x:48,y:120};try{monster({type,seed:7,flash:0,hp:1,max:1,charge:0,stun:0,born:0,face:-1},48,46,type==='B'?30:type==='H'?28:26);}catch(e){}
@@ -1104,6 +1146,7 @@ function draw(){
   for(const f of S.fx){const k=f.t/f.max;circle(CX,CY,R*1.3*k,null,`rgba(${f.col||'255,214,107'},${1-k})`,18*(1-k)+2);}
   drawFx();
   if(S.pr&&S.pr.say&&S.prPos)bubble(S.prPos.x,S.prPos.y-R*.2,S.pr.say.txt);
+  if(S.heroSay&&S.plPos)bubble(S.plPos.x,S.plPos.y-R*.13,S.heroSay.txt,'#ffd66b','#2a1600');
   if(keyMode){ctx.font='700 15px Rubik,system-ui';ctx.fillStyle='#fff';screenNbs().forEach((f,i)=>{const sp=surf(fc(f));if(sp)ctx.fillText(String(i+1),sp.x,sp.y+R*.2);});}
   // over-the-horizon arrows
   const ind=(f,col,pulse)=>{const v=mv(M,fc(f)),dx=v[0],dy=-v[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,rr=R+20,x=CX+ux*rr,y=CY+uy*rr;
@@ -1174,7 +1217,7 @@ holdBtn('bP',()=>{if(S)prPower();});
 let last=performance.now();
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(S){if(!paused){if(S.stop>0)S.stop-=dt;else update(dt);}draw();hud();}requestAnimationFrame(loop);}
 newRun();card('start');requestAnimationFrame(loop);
-window.__G={get S(){return S},act,startLevel,update,toggle,F,DIST,switchW,surprise,addWorm,fireAt,card};
+window.__G={get S(){return S},vocal,shout,act,startLevel,update,toggle,F,DIST,switchW,surprise,addWorm,fireAt,card};
 }
 </script>
 </body>
