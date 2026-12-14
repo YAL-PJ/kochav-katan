@@ -149,7 +149,7 @@ const PAL={
  heart:{sky:['#30040c','#0a0003'],faces:['#8e2a3c','#7e2434'],edge:'#40101a',glow:'#ff6a7a',decor:'vent',song:4},
  bolean:{sky:['#2a0a12','#0a0206'],faces:['#8a4338','#7a392f'],edge:'#3e1914',glow:'#ff9a6b',decor:'vent',song:4}};
 const ACTS=['מערכה 1 · ההתרסקות','מערכה 2 · החילוץ','מערכה 3 · הדרך הביתה','מערכה 4 · בבטן הבולען'];
-const SPK={k:['קובי','#7ad7ff'],n:['נילה','#f7a8ff'],nr:['נילה, ברדיו','#f7a8ff'],h:['אתה','#ffd66b'],b:['הבולען','#ff6a7a']};
+const SPK={k:['קובי','#7ad7ff'],n:['נילה','#f7a8ff'],vr:['קול ברדיו','#f7a8ff'],p:['הנסיכה','#f7a8ff'],nr:['נילה, ברדיו','#f7a8ff'],h:['אתה','#ffd66b'],b:['הבולען','#ff6a7a']};
 const LEVELS=[
  {name:'כוכב הגן',act:0,pal:'garden',meteor:12,ter:{rock:2,mud:1},waves:[['cc'],['ccc'],['cc','cc']],
   intro:[['k','נחיתה הושלמה. הגדרתי "נחיתה" בצורה רחבה.'],['h','החללית התפרקה.'],['k','לחמישה חלקים. שישה, אם סופרים גם אותך.'],['k','זוהו צורות חיים. גדולות. רעבות. לאחת יש שלוש עיניים, וזה יותר עיניים ממה שנחוץ.']],
@@ -166,26 +166,26 @@ const LEVELS=[
  {name:'כוכב הקוצים',act:0,pal:'rocks2',part:1,meteor:8,ter:{rock:2,spikes:3},waves:[['da'],['ca','dg'],['aad','cc']],
   intro:[['k','המנוע כאן. הוא עדיין חם, כי הוא נפל על הר געש קטן. בהצלחה.'],['k','קשתים בשטח. הם מכוונים קו אדום דק ואז יורים. הקו הוא לא קישוט, למרות שהוא דווקא יפה.']],
   tip:'קשת מכוון קו אדום מהבהב ואז יורה חץ מהיר. צא מהקו.',
-  outro:[['h','כנף ומנוע. אנחנו בדרך הביתה!'],['k','רגע. אני קולט אות מצוקה. בתדר "נסיכה". אני מניח שזה תדר.'],['nr','...מישהו? אני בכלוב... הוא בא כל לילה, מריח אותי... ומגהק...'],['h','אנחנו הולכים לשם.'],['k','סטטיסטית זה רעיון רע. רגשית אני מסכים. יש לי רגש אחד. זהו.']]},
+  outro:[['h','כנף ומנוע. אנחנו בדרך הביתה!'],['k','רגע. אני קולט אות מצוקה. בתדר "נסיכה". אני מניח שזה תדר.'],['vr','...מישהו? אני בכלוב... הוא בא כל לילה, מריח אותי... ומגהק...'],['h','אנחנו הולכים לשם.'],['k','סטטיסטית זה רעיון רע. רגשית אני מסכים. יש לי רגש אחד. זהו.']]},
  {name:'כוכב הקרח',act:1,pal:'ice',meteor:9,ter:{pad:1,rock:2,mud:1,spikes:1},waves:[['rc'],['rc','dg'],['rr','dac']],
-  intro:[['k','עברנו בפורטל. לא שאלתי אותך, כי ידעתי מה תגיד.'],['nr','אני שומעת אתכם! אתם מתקרבים! אני כל כך—'],['k','הקליטה נקטעה. אולי היא מתרגשת. אולי משהו אכל את האנטנה. 50/50.'],['k','רמנים בשטח. רימון רסס מכסה פאה ואת כל חמש השכנות שלה. חמש פאות של "לא".']],
+  intro:[['k','עברנו בפורטל. לא שאלתי אותך, כי ידעתי מה תגיד.'],['vr','אני שומעת אתכם! אתם מתקרבים! אני כל כך—'],['k','הקליטה נקטעה. אולי היא מתרגשת. אולי משהו אכל את האנטנה. 50/50.'],['k','רמנים בשטח. רימון רסס מכסה פאה ואת כל חמש השכנות שלה. חמש פאות של "לא".']],
   tip:'רימון: להתרחק שתי קפיצות, או לקפוץ באוויר בדיוק כשהוא מתפוצץ (נגיעה כפולה).',
-  outro:[['nr','אני רואה אור! זה אתם?'],['h','זה אנחנו!'],['k','זה מטאור. אבל אנחנו קרובים.']]},
+  outro:[['vr','אני רואה אור! זה אתם?'],['h','זה אנחנו!'],['k','זה מטאור. אבל אנחנו קרובים.']]},
  {name:'כוכב הירח',worm:1,act:1,pal:'moon',meteor:4.5,ter:{rock:1,mud:2,spikes:1},waves:[['mc'],['ma','dc'],['mr','gdc']],
-  intro:[['k','משגרים. טילים שרודפים אחריך ולא יודעים להפסיק. אני מזדהה.'],['nr','אני שומעת פיצוצים! זה בשבילי? אף אחד אף פעם לא פוצץ שום דבר בשבילי!']],
+  intro:[['k','משגרים. טילים שרודפים אחריך ולא יודעים להפסיק. אני מזדהה.'],['vr','אני שומעת פיצוצים! זה בשבילי? אף אחד אף פעם לא פוצץ שום דבר בשבילי!']],
   tip:'טיל בפאה שכנה: מכה מפילה אותו. טיל שנכנס לסלע או לאויב מתפוצץ שם.',
   outro:[['k','הכלוב בכוכב הבא. ודאות של 100%. טוב, 97%. אני מעגל למעלה כשאני מתרגש.']]},
  {name:'כוכב הכלוב',act:1,pal:'cage',meteor:7,cage:'snatch',ter:{rock:2,spikes:1},waves:[['zc'],['zg','dc'],['zma','dr']],
-  intro:[['h','הנה הכלוב!'],['n','באת! באת באמת! אמרתי לעצמי שתבוא, ולא האמנתי לעצמי!'],['k','שמאנים בשטח. קו צהוב = ברק. זה כל הטיפ. אין עוד.'],['n','הכלוב נפתח רק כשהשומרים מתים! תהרוג את כולם! בנימוס!']],
+  intro:[['h','הנה הכלוב!'],['p','באת! באת באמת! אמרתי לעצמי שתבוא, ולא האמנתי לעצמי!'],['h','מי את?'],['n','נילה. נסיכה. כלואה. בסדר הזה.'],['k','שמאנים בשטח. קו צהוב = ברק. זה כל הטיפ. אין עוד.'],['n','הכלוב נפתח רק כשהשומרים מתים! תהרוג את כולם! בנימוס!']],
   tip:'הכלוב נעול עד שכל הגלים נגמרים. אחר כך שלוש מכות.',
   outro:[['n','לא! לא! הוא—'],['b','*גרעפס*'],['k','הנסיכה... נבלעה. אני... אין לי פונקציה לזה.'],['h','...'],['k','שתקת ארבע שניות. שיא אישי. אני לא אומר את זה כמחמאה.'],['k','...אבל הוא השאיר עקבות. ריר. הרבה ריר. אפשר לעקוב.']]},
  {name:'כוכב הזרוע',act:1,pal:'arm',meteor:8,cage:'free',ter:{rock:2,mud:1},waves:[['cc','H'],['dz','gc']],
   intro:[['k','עקבתי אחרי הריר. הוא השאיר אותה כאן, לקינוח, עם שומר: זרוע. זרוע אחת. רק אחת. אני מתמקד בחיובי.'],['h','הפעם אני לא מפספס.'],['nr','...אתה עוד כאן? אמרתי לעצמי שתבוא. הפעם האמנתי לעצמי.']],
   tip:'הזרוע זורקת רימונים, מסמנת ברקים ומזמנת זוללנים. את הכלוב שוברים אחרי שכולם מתים.',
-  outro:[['n','אתה... פה. פעמיים.'],['h','בפעם השנייה הצלחתי.'],['k','50% הצלחה. מעל הממוצע שלנו.'],['n','אני נילה! אני יודעת לשיר! זה עוזר בקרב! בערך!']]},
+  outro:[['n','אתה... פה. פעמיים.'],['h','בפעם השנייה הצלחתי.'],['k','50% הצלחה. מעל הממוצע שלנו.'],['n','ואני יודעת לשיר! זה עוזר בקרב! בערך!']]},
  {name:'כוכב הסערה',act:2,pal:'storm',part:2,meteor:6,follow:1,ter:{pad:1,rock:2,mud:1,spikes:2},waves:[['gar'],['zzc','dm'],['gamz','rdc']],
   intro:[['k','מצפן הכוכבים כאן. בלעדיו לא נדע איפה הבית. איתו נדע, ואז נצטרך להגיע לשם. צעד צעד.'],['n','הם יצודו אותי. תמיד צדים אותי. זה מעייף להיות טעימה.'],['k','בדקתי: השירה שלה משתקת אויבים. גם אותי, קצת. כשהכתר שלה זוהר, גע בה.']],
-  tip:'שמור על נילה: אם היא נופלת, הכוכב מתחיל מחדש. חיסולים ממלאים את הכתר שלה, ונגיעה בה כשהוא מלא = שיר האור.',
+  tip:'שמור על נילה: אם היא נופלת, הכוכב מתחיל מחדש. חיסולים ממלאים את הכתר שלה, ונגיעה בה כשהוא מלא (או R) = שיר האור.',
   outro:[['n','מצפן! הוא מצביע... עליי? למה עליי?'],['k','כי את עומדת בין המצפן לבית. זוזי.'],['n','אה.']]},
  {name:'כוכב הרפאים',worm:1,act:2,pal:'ghost',part:3,meteor:6,follow:1,ter:{rock:2,spikes:2},waves:[['mza'],['rrd','gc'],['zzm','dda']],
   intro:[['k','האנטנה כאן. היא משדרת. מה שאומר שמישהו שומע. מה שאומר שמישהו יבוא.'],['h','זה טוב או רע?'],['k','כן.']],
@@ -332,6 +332,7 @@ function fxAt(face,kind,col){const p=scrOf(face);if(!p)return;const[x,y]=p;
   else if(kind==='zap')sparks(x,y,12,['#fffbe0','#fff36a'],300);
   else if(kind==='magic')sparks(x,y,26,['#f7a8ff','#a8e8ff','#fff','#ffe48a'],230);
   else if(kind==='rock'){sparks(x,y,10,['#ccc','#999'],220);smoke(x,y,3,R*.06,'150,145,140');}}
+const bigY=()=>CY-R*.75-40*S.pops.filter(p=>p.big&&p.t>.3).length;
 function popup(face,txt,col='#ffd66b',size=18){const p=scrOf(face)||[S.plPos?S.plPos.x:CX,S.plPos?S.plPos.y:CY];S.pops.push({x:p[0],y:p[1]-R*.12,txt,col,size,t:1.1,max:1.1});}
 function firework(){const x=rnd(W*.12,W*.88),ty=rnd(H*.08,Math.max(H*.12,CY-R*.55));S.fw.push({x,y:CY+R*.3,ty,vy:-rnd(700,900),col:pick(['#ff5a7a','#ffd66b','#7ad7ff','#b48cff','#7dff9a','#ff9a4a'])});}
 function updFx(dt){
@@ -361,7 +362,7 @@ function prSay(txt,t=2.2){if(S.pr)S.pr.say={txt,t};}
 function prHit(){const pr=S.pr;if(!pr||pr.caged||pr.snatch||pr.inv>0||pr.shield>0||S.phase!=='play')return;
   pr.hp--;pr.inv=1;S.shake=Math.max(S.shake,.2);fxAt(pr.face,'hit','#f7a8ff');sfx('prhurt');prSay(pr.hp<=1?'תגן עליי!':'איי!',1.4);if(pr.hp===1)radio('אני בסדר! לא, אני לא. תשמור עליי!','n');
   if(pr.hp<=0){S.phase='dead';S.deadWhy='pr';sfx('sad');setTimeout(()=>card('dead'),900);}}
-function freePrincess(){const pr=S.pr;pr.caged=false;S.cageDone=true;pr.inv=1;pr.moveT=.6;fxAt(pr.face,'magic');sfx('free');prSay('באת פעמיים! אני נילה!',3.2);radio('נילה מצטרפת. אם היא נופלת, מתחילים מחדש. בלי לחץ.');S.score+=500;popup(pr.face,'נילה חופשייה! +500','#f7a8ff',20);firework();firework();firework();}
+function freePrincess(){const pr=S.pr;pr.caged=false;S.cageDone=true;pr.inv=1;pr.moveT=.6;fxAt(pr.face,'magic');sfx('free');prSay('באת פעמיים!',3.2);radio('נילה מצטרפת. אם היא נופלת, מתחילים מחדש. בלי לחץ.');S.score+=500;popup(pr.face,'נילה חופשייה! +500','#f7a8ff',20);firework();firework();firework();}
 function prPower(){const pr=S.pr;if(!pr||pr.caged||pr.meter<PRM||S.phase!=='play')return false;
   pr.meter=0;pr.shield=2;S.pl.shield=2;S.hp=Math.min(S.maxHp,S.hp+1);pr.hp=Math.min(pr.max,pr.hp+1);
   for(const e of S.enemies){e.stun=1.2;e.charge=0;e.lunge=null;e.q=[];}
@@ -389,7 +390,7 @@ function radio(txt,who='k'){if(RQ.length<3&&!RQ.some(r=>r.txt===txt))RQ.push({tx
 function radioTick(dt){const el=document.getElementById('radio');if(radioT>0){radioT-=dt;if(radioT<=0)el.classList.remove('on');return;}
   if(!RQ.length)return;const r=RQ.shift(),sp=SPK[r.who];say(r.who==='nr'?'n':r.who,r.txt);el.innerHTML=`<i style="background:${sp[1]}"></i><b style="color:${sp[1]}">${sp[0]}</b> ${r.txt}`;el.classList.add('on');radioT=3.4;}
 function partGet(){S.part=null;S.partGot=true;S.partsGot++;S.pl.dance=1.6;if(S.pr)S.pr.dance=1.6;const b=1500;S.score+=b;
-  S.pops.push({x:CX,y:CY-R*.75,txt:`${PARTS[LEVELS[S.level].part].n}! +${b}`,col:'#ffd66b',size:26,t:1.8,max:1.8});sfx('fanfare');for(let i=0;i<4;i++)firework();}
+  S.pops.push({big:1,x:CX,y:bigY(),txt:`${PARTS[LEVELS[S.level].part].n}! +${b}`,col:'#ffd66b',size:26,t:1.8,max:1.8});sfx('fanfare');for(let i=0;i<4;i++)firework();}
 function startWarp(){S.phase='warp';S.warpT=0;sfx('warp');S.danger=[];S.proj=[];S.nades=[];S.aims=[];S.zaps=[];
   try{const best=+localStorage.getItem('kk_best')||0;if(S.score>best)localStorage.setItem('kk_best',S.score);}catch(e){}}
 
@@ -435,7 +436,9 @@ const drawIcon=(k,x,y,s)=>{const im=IMG[k];if(im&&im.complete&&im.naturalWidth)c
 
 // ===== arsenal: weapons and abilities earned along the way =====
 const WEAP={sword:{n:'חרב',max:0},hammer:{n:'פטיש',max:0},blaster:{n:'בלסטר',max:18,start:10,pick:6},bombs:{n:'פצצות',max:6,start:3,pick:2},staff:{n:'מטה ברקים',max:8,start:4,pick:3}};
-const UNLOCK={1:['jump'],2:['blaster'],3:['roll'],4:['bombs'],5:['spin'],6:['hammer'],8:['staff'],9:['nova']};
+const UNLOCK={1:['jump'],3:['roll'],5:['spin'],9:['nova']};
+// weapons are found on the planet: dropped by a golden monster, or locked in a golden chest
+const FIND={2:{w:'blaster',how:'elite',type:'g',wave:1},4:{w:'bombs',how:'chest'},6:{w:'hammer',how:'elite',type:'d',wave:1},8:{w:'staff',how:'elite',type:'z',wave:2}};
 const UNLOCK_TXT={
  jump:['קפיצה','jump','נגיעה כפולה בפאה, או הכפתור. באוויר שום דבר לא פוגע בך, ונחיתה על מפלצת רומסת אותה.','מצאתי בתא המטען מגפיים קפיציים. לא במידה שלך. זה לא משנה.'],
  blaster:['בלסטר','blaster','נגיעה בכל מפלצת שרואים, גם רחוקה, יורה עליה. התחמושת מוגבלת: אוספים ארגזים.','בלסטר. במקור נועד לחיתוך גבינות. אני לא שופט.'],
@@ -491,8 +494,13 @@ function bounce(f){const P=S.pl,c=ALL.filter(t=>DIST[f][t]===2&&!isRock(t)&&!(S.
   const t=pick(c.sort((a,b)=>F[a].nb.filter(enemyAt).length-F[b].nb.filter(enemyAt).length).slice(0,3));
   sfx('boing');P.airMax=.62;P.air=.62;P.jfrom=f;P.jto=t;P.stomp=enemyAt(t);if(!enemyAt(t))centerOn(t);
   if(!S.seen.pad){S.seen.pad=1;radio('קפיץ. דורכים ועפים שתי פאות. לא בחרתי לאן. גם הוא לא.');}}
+function dropWeapon(face){const FD=FIND[S.level];if(!FD||S.findDone||S.wItem)return;S.wItem={face,w:FD.w};sfx('part');popup(face,'משהו נוצץ!','#ffd66b',20);for(let i=0;i<2;i++)firework();}
+function findWeapon(){const w=S.wItem.w,T=UNLOCK_TXT[w];S.wItem=null;S.findDone=true;grant(w);S.wi=S.weaps.indexOf(w);S.pl.wswap=.3;hudKey='';
+  sfx('fanfare');S.pops.push({big:1,x:CX,y:bigY(),txt:'נשק חדש: '+T[0],col:'#ffd66b',size:26,t:2,max:2});firework();firework();
+  S.banner={txt:T[0]+'!',t:2.4};radio(T[3]);radio(T[2]);}
 function hitChest(c){const P=S.pl;P.atkCd=.25;P.swing=.15;P.kind='hit';P.hitFace=c.face;c.hp--;c.shake=.2;sfx('cage');fxAt(c.face,'hit','#ffd66b');
   if(c.hp>0)return;S.chests=S.chests.filter(x=>x!==c);fxAt(c.face,'magic');sfx('part');
+  if(c.gold){dropWeapon(c.face);return;}
   const lim=S.weaps.filter(w=>WEAP[w].max&&S.ammo[w]<WEAP[w].max),opts=['gems','heart'];if(lim.length)opts.push('ammo','ammo');if(has('nova'))opts.push('lap');
   const k=pick(opts);
   if(k==='gems'){S.score+=400;popup(c.face,'אוצר! +400','#ffd66b',20);}
@@ -512,7 +520,7 @@ function surprise(){const pf=S.pl.face,opts=['worm','chest','shower','pad'];if(S
 // ===== voices =====
 const VO={mode:'tts',voice:null};
 try{VO.mode=localStorage.getItem('kk_voice')||'tts';}catch(e){}
-const VOICE={k:{p:.5,r:1.08,b:[190,'square',.75]},n:{p:1.75,r:1.12,b:[560,'triangle',1.35]},nr:{p:1.75,r:1.12,b:[560,'triangle',1.35]},h:{p:.95,r:1.02,b:[300,'triangle',.95]},b:{p:.1,r:.7,b:[70,'sawtooth',.4]}};
+const VOICE={vr:{p:1.75,r:1.12,b:[560,'triangle',1.35]},p:{p:1.75,r:1.12,b:[560,'triangle',1.35]},k:{p:.5,r:1.08,b:[190,'square',.75]},n:{p:1.75,r:1.12,b:[560,'triangle',1.35]},nr:{p:1.75,r:1.12,b:[560,'triangle',1.35]},h:{p:.95,r:1.02,b:[300,'triangle',.95]},b:{p:.1,r:.7,b:[70,'sawtooth',.4]}};
 function voInit(){if(!('speechSynthesis' in window))return;const f=()=>{const vs=speechSynthesis.getVoices();VO.voice=vs.find(v=>/^(he|iw)/i.test(v.lang))||null;};f();try{speechSynthesis.onvoiceschanged=f;}catch(e){}}
 voInit();
 const voMode=()=>VO.mode==='tts'&&!VO.voice?'babble':VO.mode;
@@ -522,7 +530,7 @@ function say(who,txt){const m=voMode();if(m==='off'||!VOICE[who])return;const cl
   if(!AU.ctx||!AU.on||!AU.vo)return;const[b,type,sl]=VOICE[who].b,c=AU.ctx,n=Math.min(26,Math.ceil(clean.length/3));let t=Math.max(c.currentTime+.02,babT);
   for(let i=0;i<n;i++){if(clean[i*3]===' '){t+=.05;continue;}tone(b*rnd(.82,1.28),.075,type,.09,sl,t,AU.vo);t+=.085;}babT=t+.28;}
 function hush(){try{speechSynthesis.cancel();}catch(e){}babT=0;if(AU.ctx&&AU.vo){try{AU.vo.disconnect();}catch(e){}AU.vo=AU.ctx.createGain();AU.vo.gain.value=.55;AU.vo.connect(AU.comp);}}
-function speakLines(lines){if(voMode()==='off')return;for(const[w,t]of lines||[])say(w==='nr'?'n':w,t);}
+function speakLines(lines){if(voMode()==='off')return;for(const[w,t]of lines||[])say(w,t);}
 function cycleVoice(){if(VO.voice)VO.mode=VO.mode==='tts'?'babble':VO.mode==='babble'?'off':'tts';else VO.mode=voMode()==='off'?'babble':'off';hush();try{localStorage.setItem('kk_voice',VO.mode)}catch(e){}hudKey='';
   popup(S.pl.face,{tts:'קריינות: קול',babble:'קריינות: ג׳יבריש',off:'קריינות: כבויה'}[voMode()],'#9fe8ff',16);say('k',voMode()==='off'?'':'בדיקה. אחת, שתיים. שלוש זה כבר מוגזם.');}
 
@@ -530,8 +538,9 @@ function cycleVoice(){if(VO.voice)VO.mode=VO.mode==='tts'?'babble':VO.mode==='ba
 function newRun(){S={level:0,hp:5,q:[1,0,0,0],score:0,kills:{},partsGot:0,seen:{},abil:{},weaps:['sword'],ammo:{},wi:0};startLevel();}
 function startLevel(){
   const L=LEVELS[S.level];S.maxHp=L.maxHp||5;S.levelScore=S.score;S.levelKills={...S.kills};S.levelParts=S.partsGot;S.lk={};
-  for(let l=0;l<=S.level;l++)for(const u of UNLOCK[l]||[])grant(u);S.levelAmmo={...S.ammo};
-  Object.assign(S,{worms:[],chests:[],crates:[],surT:rnd(14,20),hurtT:0,stop:0,sp:[],sm:[],gib:[],fw:[],pops:[],flash:[],beams:[],combo:{n:0,t:0},waveHurt:false,allClear:false,part:null,partGot:false,portal:null,cageDone:false,warpT:0,lowNag:false,deadWhy:'',cageNag:-9,
+  for(let l=0;l<=S.level;l++)for(const u of UNLOCK[l]||[])grant(u);
+  for(let l=0;l<S.level;l++)if(FIND[l])grant(FIND[l].w);S.levelAmmo={...S.ammo};
+  Object.assign(S,{wItem:null,findDone:!FIND[S.level],eliteType:FIND[S.level]&&FIND[S.level].how==='elite'?FIND[S.level].type:null,worms:[],chests:[],crates:[],surT:rnd(14,20),hurtT:0,stop:0,sp:[],sm:[],gib:[],fw:[],pops:[],flash:[],beams:[],combo:{n:0,t:0},waveHurt:false,allClear:false,part:null,partGot:false,portal:null,cageDone:false,warpT:0,lowNag:false,deadWhy:'',cageNag:-9,
     q:[1,0,0,0],cam:null,t:0,lap:0,recent:[],enemies:[],danger:[],pend:[],picks:[],parts:[],fx:[],proj:[],nades:[],aims:[],zaps:[],
     wave:0,groups:[],groupT:0,waveDone:0,heartT:L.heartEvery||15,meteorT:L.meteor*.8,shake:0,banner:null,phase:'play',ter:Array(12).fill(null),fire:Array(12).fill(0),spikeHit:{},
     pl:{face:0,from:0,at:1,facing:F[0].nb[0],moveCd:0,atkCd:0,inv:1,charging:false,charge:0,roll:false,rollCd:0,jump:false,jumpCd:0,air:0,airMax:.42,jfrom:0,jto:0,swing:0,kind:'',hitFace:-1,rollFx:0,burnT:0,shield:0,dance:0,wswap:0},
@@ -545,6 +554,7 @@ function startLevel(){
   centerOn(0,true);
   if(L.worm)addWorm(Infinity);
   if(S.level>=1){const c=ALL.filter(f=>DIST[0][f]===2&&!occupied(f)&&!S.ter[f]);if(c.length)S.chests.push({face:pick(c),hp:2,shake:0});}
+  const FD=FIND[S.level];if(FD&&FD.how==='chest'){const c=ALL.filter(f=>DIST[0][f]===3&&!occupied(f)&&!S.ter[f]).concat(ALL.filter(f=>DIST[0][f]===2&&!occupied(f)&&!S.ter[f]));if(c.length)S.chests.push({face:c[0],hp:3,shake:0,gold:FD.w});}
   startWave();
 }
 function startWave(){S.groups=LEVELS[S.level].waves[S.wave].slice();S.groupT=1;S.banner={txt:`גל ${S.wave+1} מתוך ${LEVELS[S.level].waves.length}`,t:1.8};}
@@ -588,6 +598,7 @@ function movePlayer(f){const P=S.pl;
   S.recent.push(f);if(S.recent.length>3)S.recent.shift();
   for(const k of S.picks)if(k.face===f){k.life=0;S.hp=Math.min(S.maxHp,S.hp+1);burst(fc(f),'#ff6b7d',10,.4);sfx('heart');popup(f,'+♥','#ff8fa0',22);sparks(...(scrOf(f)||[CX,CY]),14,['#ff8fa0','#fff'],200);}
   if(S.part&&f===S.part.face){fxAt(f,'magic');partGet();}
+  if(S.wItem&&f===S.wItem.face)findWeapon();
   if(S.portal&&f===S.portal.face)startWarp();
   P.burnT=.3;takeLoot(f);
   if(S.phase==='play'){if(isWorm(f))wormJump(f);else if(S.ter[f]&&S.ter[f].type==='pad')bounce(f);}
@@ -598,11 +609,11 @@ function hurt(e,dmg,knock=true){
   if(e.type!=='B'&&e.type!=='H'){S.danger=S.danger.filter(d=>d.src!==e||d.kind==='zap'&&false);S.aims=S.aims.filter(a=>a.owner!==e);e.lunge=null;e.charge=0;e.q=[];e.tm=Math.max(e.tm,beatOf(e)*.75);
     if(knock&&e.hp>0){const c=F[e.face].nb.filter(f=>!occupied(f)&&DIST[f][S.pl.face]>DIST[e.face][S.pl.face]);if(c.length)moveEnemy(e,pick(c));}}
   if(e.hp<=0){e.dead=true;S.danger=S.danger.filter(d=>d.src!==e);S.aims=S.aims.filter(a=>a.owner!==e);burst(fc(e.face),DEF[e.type].col,e.type==='B'?50:18,.9);S.shake=Math.max(S.shake,e.type==='B'?.7:.15);
-    fxAt(e.face,'kill',DEF[e.type].col);sfx('kill');dropLoot(e.face);S.stop=e.type==='B'?.25:.05;S.kills[e.type]=(S.kills[e.type]||0)+1;S.lk[e.type]=(S.lk[e.type]||0)+1;
+    fxAt(e.face,'kill',DEF[e.type].col);sfx('kill');if(e.elite)dropWeapon(e.face);dropLoot(e.face);S.stop=e.type==='B'?.25:.05;S.kills[e.type]=(S.kills[e.type]||0)+1;S.lk[e.type]=(S.lk[e.type]||0)+1;
     if(!S.seen[e.type]){S.seen[e.type]=1;radio(KOBI_FIRST[e.type]);}
     const c=S.combo;c.n=c.t>0?c.n+1:1;c.t=2.6;const pts=DEF[e.type].pts*Math.min(8,c.n);S.score+=pts;
     popup(e.face,c.n>1?`+${pts} ×${c.n}`:`+${pts}`,c.n>2?'#ff9af0':'#ffd66b',c.n>2?22:18);if(c.n>1)sfx('combo',c.n);
-    if(c.n>=3){S.pl.dance=Math.max(S.pl.dance,.9);if(S.pr)S.pr.dance=.9;if(c.n===5)radio('חמישה ברצף. רשמתי. גם את זה לתביעה.');if(c.n===3||c.n%5===0)S.pops.push({x:CX,y:CY-R*.75,txt:c.n>=5?'מטורף! ×'+c.n:'קומבו!',col:'#7dffd0',size:28,t:1.2,max:1.2});}
+    if(c.n>=3){S.pl.dance=Math.max(S.pl.dance,.9);if(S.pr)S.pr.dance=.9;if(c.n===5)radio('חמישה ברצף. רשמתי. גם את זה לתביעה.');if(c.n===3||c.n%5===0)S.pops.push({big:1,x:CX,y:bigY(),txt:c.n>=5?'מטורף! ×'+c.n:'קומבו!',col:'#7dffd0',size:28,t:1.2,max:1.2});}
     if(S.pr&&!S.pr.caged)S.pr.meter=Math.min(PRM,S.pr.meter+1);
     if(e.type==='B'){for(let i=0;i<6;i++)firework();}}
 }
@@ -766,7 +777,9 @@ function update(dt){
   const pf=P.face,grounded=P.air<=0;
   // spawning
   if(S.groups.length){S.groupT-=dt;if(S.groupT<=0||(S.enemies.length+S.pend.length<=1&&S.groupT<7)){if(spawnGroup(S.groups[0]))S.groups.shift();S.groupT=10;}}
-  for(const p of S.pend){p.t-=dt;if(p.t<=0&&p.face!==pf&&!enemyAt(p.face)&&!isRock(p.face)){S.enemies.push(mkEnemy(p.type,p.face));p.done=true;}}
+  for(const p of S.pend){p.t-=dt;if(p.t<=0&&p.face!==pf&&!enemyAt(p.face)&&!isRock(p.face)){const ne=mkEnemy(p.type,p.face);
+    if(S.eliteType===p.type&&S.wave>=FIND[S.level].wave){S.eliteType=null;ne.elite=1;ne.hp+=2;ne.max+=2;radio('מפלצת מוזהבת. משהו נוצץ לה בבטן. תחסל ונראה מה יוצא.');S.banner={txt:'מפלצת מוזהבת!',t:2};}
+    S.enemies.push(ne);p.done=true;}}
   S.pend=S.pend.filter(p=>!p.done);
   // surprises
   if(S.level>=1&&!S.allClear){S.surT-=dt;if(S.surT<=0){S.surT=rnd(15,23)*(S.level>=8?.8:1);surprise();}}
@@ -842,22 +855,26 @@ function update(dt){
   // waves
   if(!S.allClear&&!S.groups.length&&!S.enemies.length&&!S.pend.length){S.waveDone+=dt;
     if(S.waveDone>1.2){S.waveDone=0;S.wave++;S.danger=S.danger.filter(d=>d.kind==='meteor');S.proj=[];S.nades=[];S.aims=[];
-      const bonus=S.waveHurt?300:800;S.score+=bonus;S.pops.push({x:CX,y:CY-R*.75,txt:S.waveHurt?`גל נוקה +${bonus}`:`בלי שריטה! +${bonus}`,col:'#7dffd0',size:24,t:1.6,max:1.6});
+      const bonus=S.waveHurt?300:800;S.score+=bonus;S.pops.push({big:1,x:CX,y:bigY(),txt:S.waveHurt?`גל נוקה +${bonus}`:`בלי שריטה! +${bonus}`,col:'#7dffd0',size:24,t:1.6,max:1.6});
       S.waveHurt=false;sfx('wave');firework();firework();P.dance=1;if(S.pr)S.pr.dance=1;
       if(S.wave>=LEVELS[S.level].waves.length)S.allClear=true;else startWave();}}
   if(S.allClear&&S.phase==='play'){const pr=S.pr,near=()=>ALL.filter(f=>!occupied(f)&&f!==pf).sort((a,b)=>DIST[pf][a]-DIST[pf][b]);
-    if(L.cage&&!S.cageDone){if(pr&&pr.locked){pr.locked=false;S.banner={txt:'הכלוב נפתח למכות!',t:2.6};sfx('part');radio('הכלוב פגיע עכשיו. שלוש מכות. אני סופר.');}
+    if(!S.findDone){const FD=FIND[S.level],gold=S.chests.find(c=>c.gold);
+      if(!S.wItem&&!gold){const c=near();if(c.length){S.wItem={face:c[0],w:FD.w};S.banner={txt:'משהו נוצץ נפל מהשמיים!',t:2.4};}}
+      else if(S.t-S.cageNag>6){S.cageNag=S.t;S.banner={txt:S.wItem?'קח את הדבר הנוצץ!':'שבור את התיבה המוזהבת!',t:2.4};}}
+    else if(L.cage&&!S.cageDone){if(pr&&pr.locked){pr.locked=false;S.banner={txt:'הכלוב נפתח למכות!',t:2.6};sfx('part');radio('הכלוב פגיע עכשיו. שלוש מכות. אני סופר.');}
       else if(pr&&pr.caged&&S.t-S.cageNag>6){S.cageNag=S.t;S.banner={txt:'שבור את הכלוב!',t:2.2};}}
     else if(L.part!==undefined&&!S.partGot){if(!S.part){const c=near();if(c.length){S.part={face:c[0]};S.banner={txt:`נמצא ${PARTS[L.part].n} של החללית!`,t:2.6};sfx('part');radio('זוהה חלק. תיקח אותו לפני שמשהו יאכל אותו.');}}}
     else if(!S.portal){const c=near().filter(f=>DIST[pf][f]<=2);if(c.length){S.portal={face:c[0]};sfx('portal');
       S.banner={txt:L.maw?'פורטל... אדום?':(S.level===LEVELS.length-1?'הפורטל הביתה!':'פורטל נפתח!'),t:2.6};
-      radio(L.maw?'לפורטל הזה יש שיניים. זה נורמלי? זה לא נורמלי.':pick(['פורטל. היכנס. אל תיגע בקירות. אין קירות. זו מטפורה.','פורטל. לא בדקתי לאן. אני סומך על היקום. בפעם הראשונה.','הפורטל פתוח. נילה, בלי לשיר בפנים. יש הד.']));}}}
+      radio(L.maw?'לפורטל הזה יש שיניים. זה נורמלי? זה לא נורמלי.':pick(['פורטל. היכנס. אל תיגע בקירות. אין קירות. זו מטפורה.','פורטל. לא בדקתי לאן. אני סומך על היקום. בפעם הראשונה.',...(S.pr&&!S.pr.caged&&!S.pr.snatch?['הפורטל פתוח. נילה, בלי לשיר בפנים. יש הד.']:[])]));}}}
 }
 
 // ===== draw =====
 function circle(x,y,r,fill,stroke,lw=2){ctx.beginPath();ctx.arc(x,y,Math.max(.5,r),0,TAU);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke();}}
 function polyPath(pts,k=1,c){ctx.beginPath();pts.forEach(([x,y],i)=>{if(k!==1){x=c[0]+(x-c[0])*k;y=c[1]+(y-c[1])*k;}i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();}
 function monster(e,x,y,r){
+  if(e.elite){r*=1.15;const k=.5+.5*Math.sin(S.t*6);const g=ctx.createRadialGradient(x,y,r*.6,x,y,r*1.8);g.addColorStop(0,'rgba(255,214,107,.55)');g.addColorStop(1,'rgba(255,214,107,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*1.8,0,TAU);ctx.fill();circle(x,y,r*(1.35+.08*k),null,`rgba(255,214,107,${.5+.4*k})`,3);}
   const D=DEF[e.type],t=S.t+e.seed,winding=e.lunge||e.charge>0||S.danger.some(d=>d.src===e)||S.aims.some(a=>a.owner===e);
   const body=e.flash>0?'#fff':(winding&&Math.floor(S.t*14)%2?'#ff5050':D.col);
   ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(x+r*.2,y+r*.35,r*1.05,r*.75,0,0,TAU);ctx.fill();
@@ -917,7 +934,8 @@ function monsterIcon(type){if(ICONS[type])return ICONS[type];const c=document.cr
 function killTable(k){const rows=Object.keys(DEF).filter(t=>k[t]).map(t=>`<div class="kr"><img src="${monsterIcon(t)}" alt=""><span>${DEF[t].name}</span><b>${k[t]}</b></div>`).join('');return rows?`<div class="kt">${rows}</div>`:'';}
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 function partsRow(n){return `<div class="parts">${PARTS.map((p,i)=>icon(i<n?'part'+i:'slot')).join('')}</div>`;}
-function unlockBox(){const u=UNLOCK[S.level];if(!u)return '';return u.map(k=>{const[n,ic,d,q]=UNLOCK_TXT[k];return `<div class="unl">${icon(ic)}<div><span class="tag">חדש</span><b>${n}</b><p>${d}</p><p style="color:#7ad7ff">קובי: ${q}</p></div></div>`;}).join('');}
+function findBox(){const FD=FIND[S.level];if(!FD)return '';return `<div class="unl">${icon('gem')}<div><span class="tag">סורק</span><b>משהו נוצץ על הכוכב</b><p>${FD.how==='elite'?'אחת המפלצות כאן מוזהבת. חסל אותה ותראה מה היא מפילה.':'יש כאן תיבה מוזהבת. שלוש מכות, ותראה מה בפנים.'}</p></div></div>`;}
+function unlockBox(){const u=UNLOCK[S.level];if(!u)return findBox();return findBox()+u.map(k=>{const[n,ic,d,q]=UNLOCK_TXT[k];return `<div class="unl">${icon(ic)}<div><span class="tag">חדש</span><b>${n}</b><p>${d}</p><p style="color:#7ad7ff">קובי: ${q}</p></div></div>`;}).join('');}
 function talk(lines){return (lines||[]).map(([w,t])=>`<p class="ln"><b style="color:${SPK[w][1]}">${SPK[w][0]}:</b> ${t}</p>`).join('');}
 function drawHero(px,py,pr,fx,fy,P){const t=S.t,moving=P.at<1||P.air>0;
   // jetpack behind
@@ -949,11 +967,11 @@ function drawWeapon(w,px,py,pr,fx,fy,P){const hx=px+fx*pr*.35+fy*pr*.95,hy=py+fy
   else{ctx.strokeStyle='#6b4a8a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-pr*.5,0);ctx.lineTo(pr*1.3,0);ctx.stroke();const gl=ctx.createRadialGradient(pr*1.4,0,0,pr*1.4,0,pr*.45);gl.addColorStop(0,'#ffffff');gl.addColorStop(1,'rgba(120,240,255,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(pr*1.4,0,pr*.45,0,TAU);ctx.fill();circle(pr*1.4,0,pr*.2,'#9ff7ff','#123',1.5);}
   ctx.restore();
   if(WEAP[w].max&&S.ammo[w]!==undefined){ctx.font='900 12px Rubik,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#000';const tx=px,ty=py+pr*1.55;ctx.strokeText(S.ammo[w],tx,ty);ctx.fillStyle=S.ammo[w]<=2?'#ff8a8a':'#7dffd0';ctx.fillText(S.ammo[w],tx,ty);}}
-function drawChest(x,y,s,hp){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x+s*.2,y+s*.7,s*1.2,s*.45,0,0,TAU);ctx.fill();
-  ctx.fillStyle='#8a5a2b';ctx.strokeStyle='#2a1608';ctx.lineWidth=2;ctx.beginPath();ctx.rect(x-s,y-s*.4,s*2,s*1.1);ctx.fill();ctx.stroke();
-  ctx.fillStyle='#a8723a';ctx.beginPath();ctx.moveTo(x-s,y-s*.4);ctx.quadraticCurveTo(x,y-s*1.25,x+s,y-s*.4);ctx.closePath();ctx.fill();ctx.stroke();
+function drawChest(x,y,s,hp,gold){if(gold){s*=1.2;const g=ctx.createRadialGradient(x,y,0,x,y,s*2.2);g.addColorStop(0,'rgba(255,214,107,.6)');g.addColorStop(1,'rgba(255,214,107,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,s*2.2,0,TAU);ctx.fill();}ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x+s*.2,y+s*.7,s*1.2,s*.45,0,0,TAU);ctx.fill();
+  ctx.fillStyle=gold?'#c99a2e':'#8a5a2b';ctx.strokeStyle='#2a1608';ctx.lineWidth=2;ctx.beginPath();ctx.rect(x-s,y-s*.4,s*2,s*1.1);ctx.fill();ctx.stroke();
+  ctx.fillStyle=gold?'#ffd66b':'#a8723a';ctx.beginPath();ctx.moveTo(x-s,y-s*.4);ctx.quadraticCurveTo(x,y-s*1.25,x+s,y-s*.4);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.fillStyle='#ffd66b';ctx.fillRect(x-s*.12,y-s*.6,s*.24,s*.5);ctx.strokeRect(x-s*.12,y-s*.6,s*.24,s*.5);
-  if(hp===1){ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(x-s*.6,y-s*.2);ctx.lineTo(x-s*.3,y+s*.2);ctx.lineTo(x-s*.5,y+s*.5);ctx.stroke();}
+  if(hp===1||(gold&&hp<3)){ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(x-s*.6,y-s*.2);ctx.lineTo(x-s*.3,y+s*.2);ctx.lineTo(x-s*.5,y+s*.5);ctx.stroke();}
   if(Math.random()<.08)S.sp.push({x:x+rnd(-s,s),y:y-s*.6,vx:0,vy:-40,life:.4,max:.4,col:'#ffe48a',g:0,w:2});}
 function drawCrate(x,y,s,w){ctx.fillStyle='#1d3a3a';ctx.strokeStyle='#7dffd0';ctx.lineWidth=2;ctx.beginPath();ctx.rect(x-s,y-s,s*2,s*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(x-s,y-s);ctx.lineTo(x+s,y+s);ctx.moveTo(x+s,y-s);ctx.lineTo(x-s,y+s);ctx.stroke();drawIcon(w,x,y-s*2,s*2);}
 function drawWorm(x,y,r,a){ctx.save();ctx.globalAlpha=a;for(let j=0;j<4;j++){ctx.save();ctx.translate(x,y);ctx.rotate(S.t*(4+j)*(j%2?-1:1));ctx.scale(1,.72);ctx.beginPath();ctx.arc(0,0,r*(1-j*.2),0,TAU*.75);ctx.lineWidth=4-j*.6;ctx.strokeStyle=j%2?'#c9a8ff':'#7ad7ff';ctx.stroke();ctx.restore();}
@@ -1021,7 +1039,8 @@ function draw(){
   ctx.textAlign='center';ctx.textBaseline='middle';
   for(const k of S.picks){const sp=surf(fc(k.face));if(!sp||(k.life<3&&Math.floor(S.t*8)%2))continue;drawIcon('heart',sp.x,sp.y-Math.sin(S.t*4)*3,R*.13*sp.f);}
   for(const c of S.crates){const sp=surf(fc(c.face));if(!sp||(c.life<3&&Math.floor(S.t*8)%2))continue;drawCrate(sp.x,sp.y-Math.abs(Math.sin(S.t*3))*4,R*.06*sp.f,c.w);}
-  for(const c of S.chests){const sp=surf(fc(c.face));if(sp)drawChest(sp.x+(c.shake>0?rnd(-3,3):0),sp.y,R*.1*sp.f,c.hp);}
+  for(const c of S.chests){const sp=surf(fc(c.face));if(sp)drawChest(sp.x+(c.shake>0?rnd(-3,3):0),sp.y,R*.1*sp.f,c.hp,c.gold);}
+  if(S.wItem){const sp=surf(fc(S.wItem.face));if(sp){const b=Math.sin(S.t*4)*R*.025;ctx.save();ctx.translate(sp.x,sp.y);ctx.rotate(S.t);for(let j=0;j<8;j++){ctx.rotate(TAU/8);ctx.fillStyle='rgba(255,230,140,.25)';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(R*.2,-R*.03);ctx.lineTo(R*.2,R*.03);ctx.fill();}ctx.restore();drawIcon(S.wItem.w,sp.x,sp.y-R*.04+b,R*.17*sp.f);}}
   for(const w of S.worms)for(const f of[w.a,w.b]){const sp=surf(fc(f));if(sp)drawWorm(sp.x,sp.y,R*.15*sp.f,w.life===Infinity?1:Math.min(1,w.life/2));}
   for(const p of S.pend){const sp=surf(fc(p.face));if(!sp)continue;circle(sp.x,sp.y,R*.16*sp.f*(1+.2*Math.sin(S.t*12)),null,'rgba(255,80,90,.85)',3);}
   // arrow aim lines
@@ -1093,6 +1112,8 @@ function draw(){
   for(const p of S.pend)if(FZ[p.face]<=0)ind(p.face,'#ff4a5a',true);
   if(S.pr&&FZ[S.pr.face]<=0)ind(S.pr.face,'#f7a8ff',S.pr.caged);
   if(S.part&&FZ[S.part.face]<=0)ind(S.part.face,'#ffe48a',true);
+  if(S.wItem&&FZ[S.wItem.face]<=0)ind(S.wItem.face,'#ffd66b',true);
+  {const gc=S.chests.find(c=>c.gold);if(gc&&FZ[gc.face]<=0)ind(gc.face,'#ffd66b',false);}
   if(S.portal&&FZ[S.portal.face]<=0)ind(S.portal.face,L.maw?'#ff4a5a':'#ffffff',true);
   for(const p of S.proj){if(p.owner==='P')continue;const f=p.path[Math.min(p.i+1,p.path.length-1)];if(FZ[f]<=0&&DIST[P.face][f]<=2)ind(f,'#ffd27a',true);}
   if(S.phase==='warp'){const k=Math.min(1,S.warpT/1.5);const g4=ctx.createRadialGradient(CX,CY,0,CX,CY,Math.max(W,H)*(1.2-k));g4.addColorStop(0,`rgba(255,255,255,${k*k})`);g4.addColorStop(1,`rgba(255,255,255,${k*k*.6})`);ctx.fillStyle=g4;ctx.fillRect(-20,-20,W+40,H+40);}
@@ -1128,7 +1149,7 @@ function card(kind){const L=LEVELS[S.level];let h='';
     <li><b>יכולות ונשקים:</b> נפתחים לאורך המסע. בלסטר, פצצות ומטה עם תחמושת מוגבלת. ארגזים ותיבות ממלאים. החלפת נשק: הכפתור הקטן, או נגיעה בשתי אצבעות.</li>
     <li><b>הפתעות:</b> חורי תולעת שמעבירים לצד השני של הכוכב, קפיצים, תיבות שנופלות מהשמיים, מטר מטאורים.</li>
     <li><b>שטח:</b> סלע עוצר תחמושת ונשבר. קוצים עולים כל כמה שניות. מבוץ קשה לצאת. אש שורפת.</li></ul>
-    <p style="font-size:14px;opacity:.8">למעלה: ${icon('voice')} קריינות (קול, ג׳יבריש או כבוי), ${icon('snd')} צליל. במקלדת: 1–5 תזוזה, רווח מכה, Q קפיצה, Shift גלגול, E הקפה, R שיר האור, Tab החלפת נשק.</p><button id="go">יוצאים לדרך</button>`;
+    <p style="font-size:14px;opacity:.8">למעלה: ${icon('voice')} קריינות (קול, ג׳יבריש או כבוי), ${icon('snd')} צליל. במקלדת: 1–5 תזוזה, רווח מכה, Q קפיצה, Shift גלגול, E הקפה, Tab החלפת נשק.</p><button id="go">יוצאים לדרך</button>`;
   else if(kind==='intro')h=`<p class="act">${ACTS[L.act]} · כוכב ${S.level+1} מתוך ${LEVELS.length}</p><h1>${L.name}</h1>${talk(L.intro)}${unlockBox()}<p style="opacity:.8;font-size:14px">${L.part!==undefined?`מחפשים: ${PARTS[L.part].n}. `:''}${L.tip}</p><button id="go">נוחתים</button>`;
   else if(kind==='clear')h=`<p class="act">${ACTS[L.act]}</p><h1>${L.name} מאחורינו</h1>${talk(L.outro)}${partsRow(S.partsGot)}${killTable(S.lk)}<p>${icon('gem')} ${S.score.toLocaleString('en-US')} · ${icon('skull')} ${sum(S.kills)} מפלצות במסע. קיבלת 2 לבבות בחזרה.</p><button id="go">לכוכב הבא</button>`;
   else if(kind==='dead')h=S.deadWhy==='pr'?`<h1>נילה נפלה</h1><p class="ln"><b style="color:#7ad7ff">קובי:</b> ${pick(['בלעדיה אין שיר, ובלי שיר אין סיבה. ננסה שוב.','הנסיכה ירדה מהמסלול. מתחילים את הכוכב מחדש. היא לא זוכרת כלום. אתה כן. סליחה.'])}</p><button id="go">שוב</button>`:`<h1>נבלעת</h1><p class="ln"><b style="color:#7ad7ff">קובי:</b> ${pick(['מתת. סטטיסטית זה קורה לכולם בסוף. אצלך זה קרה עכשיו.','שחזרתי אותך מגיבוי. הגיבוי קצת יותר נמוך. סתם.','ניסיון לא מוצלח מספר '+(++deaths)+'. אני לא שופט. אני רק סופר.'])}</p><p>${L.name} עוד מחכה. מתחילים אותו מחדש, עם כל הלבבות.</p><button id="go">שוב</button>`;
